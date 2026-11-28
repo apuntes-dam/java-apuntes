@@ -109,8 +109,8 @@ public class Observar {
 **Salida:**
 
 ```text
-Mi PID: 25716
-PID de mi padre: 12064
+Mi PID: 36688
+PID de mi padre: 31068
 Mis hijos directos: 1
 Programa del hijo: java.exe
 ¿Vivo? true

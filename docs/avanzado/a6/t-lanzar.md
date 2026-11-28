@@ -127,10 +127,10 @@ public class Lanzar {
 **Salida:**
 
 ```text
-PID del hijo: 6884
+PID del hijo: 5204
 20 + 22 = 42
 Código de salida: 0
-PID del hijo: 15632
+PID del hijo: 20004
 20 + 90 = 110
 Código de salida: 1
 ```

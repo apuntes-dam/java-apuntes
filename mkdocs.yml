@@ -190,7 +190,6 @@ nav:
           - "2.8 synchronized y Lock": psp/tema2/08-synchronized.md
           - "2.9 Clases atómicas": psp/tema2/09-atomicas.md
           - "Ejercicios del Tema 2": psp/tema2/ejercicios.md
-      - "Simulador de examen": psp/simulador.md
 
 extra_javascript:
   - assets/narrador.js
