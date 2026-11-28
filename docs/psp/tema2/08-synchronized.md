@@ -182,11 +182,11 @@ public class ContadorLock {
         for (int i = 0; i < 4; i++) {
             hilos[i] = new Thread(() -> {
                 for (int j = 0; j < 100_000; j++) {
-                    cerrojo.lock();
+                    cerrojo.lock();               // pide el cerrojo: si está ocupado, este hilo espera aquí
                     try {
-                        cuenta++;
+                        cuenta++;                 // sección crítica: solo un hilo pasa por aquí a la vez
                     } finally {
-                        cerrojo.unlock();
+                        cerrojo.unlock();          // se suelta siempre, incluso si 'cuenta++' lanzara una excepción
                     }
                 }
             });
@@ -223,13 +223,13 @@ public class PruebaTryLock {
 
     public static void main(String[] args) throws InterruptedException {
         Thread ocupante = new Thread(() -> {
-            cerrojo.lock();
+            cerrojo.lock();                                // lo pide y espera si hiciera falta (aquí no hace falta, está libre)
             try {
                 System.out.println("Ocupante: tengo el cerrojo, trabajo 300 ms");
                 Thread.sleep(300);
             } catch (InterruptedException e) {
             } finally {
-                cerrojo.unlock();
+                cerrojo.unlock();                           // lo suelta al terminar, pase lo que pase
                 System.out.println("Ocupante: he soltado el cerrojo");
             }
         });
@@ -237,15 +237,15 @@ public class PruebaTryLock {
         Thread.sleep(50);                              // deja tiempo a que el ocupante coja el cerrojo primero
 
         Thread impaciente = new Thread(() -> {
-            boolean conseguido = cerrojo.tryLock();
+            boolean conseguido = cerrojo.tryLock();        // no espera: true si lo consigue, false si está ocupado
             System.out.println("Impaciente: ¿conseguí el cerrojo al primer intento? " + conseguido);
-            if (conseguido) cerrojo.unlock();
+            if (conseguido) cerrojo.unlock();               // solo se suelta si de verdad se consiguió
         });
         impaciente.start();
         impaciente.join();
         ocupante.join();
 
-        boolean ahora = cerrojo.tryLock();
+        boolean ahora = cerrojo.tryLock();                 // ahora el ocupante ya ha terminado y lo ha soltado
         System.out.println("Después de que el ocupante termine, ¿se consigue? " + ahora);
         if (ahora) cerrojo.unlock();
     }
@@ -264,6 +264,13 @@ Después de que el ocupante termine, ¿se consigue? true
 * `tryLock()` devuelve `true` si **consiguió** el cerrojo (y entonces hay que soltarlo luego, como siempre) o `false` si estaba ocupado — **no espera a que se libere**.
 * Es útil cuando un hilo tiene algo mejor que hacer que esperar: puede intentarlo, y si no lo consigue, seguir con otra tarea y probar más tarde.
 * También existe `tryLock(tiempo, unidad)`: espera como máximo ese tiempo antes de rendirse, a medio camino entre `lock()` (espera siempre) y `tryLock()` (no espera nada).
+
+!!! note "El parámetro `fair`: ¿en qué orden consiguen el cerrojo los hilos que esperan?"
+    `new ReentrantLock()` (como en el ejemplo de arriba) equivale a `new ReentrantLock(false)`: el cerrojo es **injusto** (*unfair*) por defecto. Cuando se libera, puede cogerlo cualquier hilo que lo esté pidiendo en ese momento, no necesariamente el que lleva más tiempo esperando; a cambio, suele ir más rápido.
+
+    `new ReentrantLock(true)` lo hace **justo** (*fair*): los hilos lo consiguen en el **mismo orden** en que lo pidieron (el primero en pedirlo, el primero en conseguirlo), nunca se "cuela" uno que llegó después. Cuesta algo de rendimiento (hay que mantener esa cola de espera), pero evita que un hilo con mala suerte se quede esperando indefinidamente mientras otros van pasando por delante.
+
+    El campo se suele declarar `static final`, como en todos los ejemplos de esta página, porque el cerrojo debe ser **uno solo, compartido** por todos los hilos (la regla de "Dos reglas" de más arriba): si cada hilo creara el suyo, sería el mismo error que `CerrojoMalo`.
 
 !!! example "Ejercicio"
     El [ejercicio 9](ejercicios.md#ejercicio-9) suma un array de cien millones de enteros repartido entre varios hilos, sin que haga falta ningún `synchronized`. ¿Por qué no hace falta, si todos escriben en el mismo array? La clave está en [2.9 Clases atómicas](09-atomicas.md#83-synchronized-o-clase-atomica). El [ejercicio 13](ejercicios.md#ejercicio-13) compara las tres formas de proteger un contador: `synchronized`, `Lock` y `tryLock`.
