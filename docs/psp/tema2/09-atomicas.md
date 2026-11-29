@@ -36,7 +36,7 @@ Una operación **atómica** es indivisible: ningún otro hilo puede verla a medi
 * **No usa cerrojos**: el procesador tiene instrucciones que hacen la operación de golpe. Ningún hilo se queda `BLOCKED`.
 * Hay también `AtomicLong`, `AtomicBoolean` y `AtomicReference`.
 
-## 8.3 ¿`synchronized` o clase atómica?
+## ¿`synchronized` o clase atómica?
 
 | Situación | Usa | Por qué |
 |---|---|---|

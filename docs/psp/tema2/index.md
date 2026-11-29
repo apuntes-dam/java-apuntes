@@ -15,7 +15,7 @@ Los **hilos** son la forma de que un programa haga varias cosas a la vez dentro 
 | [2.7 Condición de carrera](07-carrera.md) | Por qué falla un programa cuando dos hilos escriben en el mismo dato, sin dar ningún error |
 | [2.8 synchronized y Lock](08-synchronized.md) | Exclusión mutua con `synchronized` y con `Lock`/`tryLock` |
 | [2.9 Clases atómicas](09-atomicas.md) | `AtomicInteger` y cuándo conviene más que `synchronized` |
-| [Ejercicios](ejercicios.md) | Los de las dos sesiones: 7 de clase/ampliación y el boletín de 5 más, con solución |
+| [Ejercicios](ejercicios.md) | Los de las dos sesiones: 7 de clase/ampliación y el boletín de 6 más, con solución |
 
 !!! tip "Ejemplos en varios lenguajes"
     Los ejemplos de crear hilos, `start()` frente a `run()`, estados y hilos demonio tienen **pestañas**: Java va abierto por defecto, y con **+** abres **Kotlin**, **Python** o **C#** (donde el concepto existe). Debajo eliges verlo **como función** (la tarea del hilo es una función o lambda) o **como clase** (la tarea es una clase). Cada versión se ha ejecutado de verdad.
